@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertex Bank - Premium Digital Experience</title>
+    <!-- Google Fonts - Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Floating Alerts System -->
+        <div id="alert-container" class="alert-container"></div>
+
+        <!-- Navigation Bar -->
+        <header class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-cube logo-icon"></i>
+                <span>VERTEX<span class="logo-accent">BANK</span></span>
+            </div>
+            <nav class="nav-links">
+                <button id="nav-btn-register" class="nav-link-btn active" onclick="switchView('register-view')">Register</button>
+                <button id="nav-btn-login" class="nav-link-btn" onclick="switchView('login-view')">Login</button>
+                <div id="nav-user-profile" class="nav-profile-summary hidden">
+                    <span id="nav-user-name">John Doe</span>
+                    <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- 1. REGISTRATION VIEW -->
+            <section id="register-view" class="auth-card card active">
+                <div class="card-header">
+                    <h2>Create Your Account</h2>
+                    <p class="subtitle">Join Vertex Bank and unlock premium digital financial tools.</p>
+                </div>
+                <form id="register-form" onsubmit="handleRegister(event)">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="reg-cust-id">Customer ID</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-id-badge input-icon"></i>
+                                <input type="text" id="reg-cust-id" required placeholder="e.g. CUST892">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-first-name">First Name</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-user input-icon"></i>
+                                <input type="text" id="reg-first-name" required maxlength="50" placeholder="First Name">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-last-name">Last Name</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-user input-icon"></i>
+                                <input type="text" id="reg-last-name" required maxlength="50" placeholder="Last Name">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-email">Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                                <input type="email" id="reg-email" required placeholder="name@domain.com">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-password">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input type="password" id="reg-password" required maxlength="30" placeholder="••••••••">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="reg-confirm-password">Confirm Password</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-shield-halved input-icon"></i>
+                                <input type="password" id="reg-confirm-password" required maxlength="30" placeholder="••••••••">
+                            </div>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label for="reg-contact">Contact Number</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-phone input-icon"></i>
+                                <input type="tel" id="reg-contact" required maxlength="10" placeholder="10-digit number" pattern="[0-9]{10}">
+                            </div>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label for="reg-address">Address</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-location-dot input-icon align-top"></i>
+                                <textarea id="reg-address" required maxlength="100" placeholder="Street, City Details (Max 100 characters)"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>Register Account</span>
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                    </button>
+                </form>
+                <div class="card-footer">
+                    <p>Already have an account? <span class="footer-link" onclick="switchView('login-view')">Log In</span></p>
+                </div>
+            </section>
+
+            <!-- 1.1 REGISTRATION ACKNOWLEDGMENT VIEW -->
+            <section id="register-ack-view" class="auth-card card hidden">
+                <div class="success-header">
+                    <div class="success-icon-wrapper">
+                        <i class="fa-solid fa-circle-check success-check-icon"></i>
+                    </div>
+                    <h2 class="text-success font-semibold">Customer Registration successful.</h2>
+                    <p class="subtitle">Your Vertex Bank membership has been provisioned successfully.</p>
+                </div>
+                <div class="ack-details-card">
+                    <div class="ack-row">
+                        <span class="ack-label">Customer Account ID</span>
+                        <span id="ack-account-id" class="ack-val">VTX-XXXXXXXX</span>
+                    </div>
+                    <div class="ack-row">
+                        <span class="ack-label">Account Holder Name</span>
+                        <span id="ack-customer-name" class="ack-val">Jane Doe</span>
+                    </div>
+                    <div class="ack-row">
+                        <span class="ack-label">Status</span>
+                        <span class="ack-val status-badge"><span class="dot"></span>Active</span>
+                    </div>
+                </div>
+                <button onclick="redirectToLoginAfterAck()" class="btn btn-emerald btn-block mt-6">
+                    <span>Proceed to Login</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </section>
+
+            <!-- 2. LOGIN VIEW -->
+            <section id="login-view" class="auth-card card hidden">
+                <div class="card-header">
+                    <h2>Welcome Back</h2>
+                    <p class="subtitle">Access your account dashboard with your generated credentials.</p>
+                </div>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label for="login-account-number">Customer Account Number</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-hashtag input-icon"></i>
+                            <input type="text" id="login-account-number" required placeholder="Enter Account Number">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="login-password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="login-password" required maxlength="30" placeholder="••••••••">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>Authentication Sign In</span>
+                        <i class="fa-solid fa-key"></i>
+                    </button>
+                </form>
+                <div class="card-footer">
+                    <p>New to Vertex Bank? <span class="footer-link" onclick="switchView('register-view')">Register Account</span></p>
+                </div>
+            </section>
+
+            <!-- 3. DASHBOARD VIEW (HOME PAGE) -->
+            <div id="dashboard-view" class="dashboard-layout hidden">
+                <!-- Navigation Drawer -->
+                <aside class="sidebar">
+                    <div class="sidebar-menu">
+                        <button class="sidebar-item active" onclick="switchDashboardTab('overview-tab', this)">
+                            <i class="fa-solid fa-chart-line-up"></i>
+                            <span>Overview</span>
+                        </button>
+                        <button class="sidebar-item" onclick="switchDashboardTab('deposit-tab', this)">
+                            <i class="fa-solid fa-wallet"></i>
+                            <span>Deposit Money</span>
+                        </button>
+                        <button class="sidebar-item" onclick="switchDashboardTab('withdraw-tab', this)">
+                            <i class="fa-solid fa-arrow-right-from-arc"></i>
+                            <span>Withdraw Money</span>
+                        </button>
+                        <button class="sidebar-item" onclick="switchDashboardTab('profile-tab', this)">
+                            <i class="fa-solid fa-user-gear"></i>
+                            <span>Profile & Identity</span>
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Section Pane -->
+                <div class="dashboard-pane">
+                    
+                    <!-- TAB: OVERVIEW -->
+                    <div id="overview-tab" class="dashboard-tab active">
+                        <div class="welcome-banner">
+                            <div>
+                                <h1>Welcome back, <span id="dash-cust-name-str">User</span>!</h1>
+                                <p>Provide secure, sleek, and instant banking at your fingertips.</p>
+                            </div>
+                            <div class="date-tag">
+                                <i class="fa-solid fa-clock"></i>
+                                <span id="current-time-str">2026-07-17</span>
+                            </div>
+                        </div>
+
+                        <div class="metrics-grid">
+                            <!-- Card: Account Balance -->
+                            <div class="metric-card balance-card">
+                                <div class="metric-info">
+                                    <span class="metric-title">Available Ledger Balance</span>
+                                    <h2 class="metric-value">$<span id="dash-balance">0.00</span></h2>
+                                    <p class="metric-desc">Account status check: <strong class="text-success">Perfect</strong></p>
+                                </div>
+                                <div class="metric-icon-box">
+                                    <i class="fa-solid fa-vault"></i>
+                                </div>
+                            </div>
+                            <!-- Card: Customer ID  -->
+                            <div class="metric-card info-card">
+                                <div class="metric-info">
+                                    <span class="metric-title">Customer Details ID</span>
+                                    <h3 id="dash-cust-id" class="metric-detail-code">CUST-383</h3>
+                                    <span class="metric-title mt-3">Active Account Number</span>
+                                    <h3 id="dash-acc-num" class="metric-detail-code">VTX-938472</h3>
+                                </div>
+                                <div class="metric-icon-box info-icon-box">
+                                    <i class="fa-solid fa-address-card"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card: User Info Recap -->
+                        <div class="card summary-panel mt-6">
+                            <h3>Full Account Context</h3>
+                            <div class="recap-grid mt-4">
+                                <div class="recap-item">
+                                    <label>Email Profile</label>
+                                    <p id="dash-detail-email">-</p>
+                                </div>
+                                <div class="recap-item">
+                                    <label>Registered Phone</label>
+                                    <p id="dash-detail-phone">-</p>
+                                </div>
+                                <div class="recap-item full-row">
+                                    <label>Mailing Address</label>
+                                    <p id="dash-detail-address">-</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: DEPOSIT -->
+                    <div id="deposit-tab" class="dashboard-tab">
+                        <div class="card width-medium">
+                            <div class="card-header pb-2">
+                                <h2>Deposit Services</h2>
+                                <p class="subtitle">Add funds instantly to your savings account balance.</p>
+                            </div>
+                            <form id="deposit-form" onsubmit="handleDeposit(event)">
+                                <div class="input-group">
+                                    <label for="deposit-account">Destination Account ID</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-hashtag input-icon"></i>
+                                        <input type="text" id="deposit-account" readonly class="input-readonly">
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="deposit-amount">Deposit Amount ($)</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-currency">$</span>
+                                        <input type="number" id="deposit-amount" required min="1" placeholder="Enter amount to deposit">
+                                    </div>
+                                    <small class="text-muted mt-1">Deposits processed instantly with ledger tracking.</small>
+                                </div>
+
+                                <button type="submit" class="btn btn-emerald btn-block mt-6">
+                                    <span>Execute Deposit</span>
+                                    <i class="fa-solid fa-money-bill-trend-up"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- TAB: WITHDRAW -->
+                    <div id="withdraw-tab" class="dashboard-tab">
+                        <div class="card width-medium">
+                            <div class="card-header pb-2">
+                                <h2>Withdraw Funds</h2>
+                                <p class="subtitle">Extract ledger currency out of your account vault.</p>
+                            </div>
+                            <form id="withdraw-form" onsubmit="handleWithdraw(event)">
+                                <div class="input-group">
+                                    <label for="withdraw-account">Source Account ID</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-hashtag input-icon"></i>
+                                        <input type="text" id="withdraw-account" readonly class="input-readonly">
+                                    </div>
+                                </div>
+
+                                <div class="input-group mb-2">
+                                    <label for="withdraw-amount">Withdrawal Amount ($)</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-currency">$</span>
+                                        <input type="number" id="withdraw-amount" required placeholder="Enter amount (Minimum $1000)">
+                                    </div>
+                                    <span id="withdraw-balance-warn" class="balance-warning-msg hidden">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+                                        Minimum balance should be 500
+                                    </span>
+                                    <div class="flex-row-between mt-2">
+                                        <small class="text-muted">Minimum withdrawal: <strong>$1000</strong></small>
+                                        <small class="text-muted">Required Buffer: <strong>$500</strong></small>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-block mt-4">
+                                    <span>Execute Withdrawal</span>
+                                    <i class="fa-solid fa-envelope-open-dollar"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- TAB: PROFILE & SECURITY (US003) -->
+                    <div id="profile-tab" class="dashboard-tab">
+                        <div class="card width-large">
+                            <div class="card-header pb-2">
+                                <h2>Edit Profile Information</h2>
+                                <p class="subtitle">Maintain your security records. Customer ID and Account Number are permanent credentials.</p>
+                            </div>
+                            <form id="profile-form" onsubmit="handleUpdateProfile(event)">
+                                <div class="form-grid">
+                                    <div class="input-group">
+                                        <label for="profile-cust-id">Customer ID (Read Only)</label>
+                                        <div class="input-wrapper">
+                                            <i class="fa-solid fa-id-badge input-icon"></i>
+                                            <input type="text" id="profile-cust-id" readonly class="input-readonly">
+                                        </div>
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label for="profile-acc-num">Account Number (Read Only)</label>
+                                        <div class="input-wrapper">
+                                            <i class="fa-solid fa-hashtag input-icon"></i>
+                                            <input type="text" id="profile-acc-num" readonly class="input-readonly">
+                                        </div>
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label for="profile-first-name">First Name</label>
+                                        <div class="input-wrapper">
+                                            <i class="fa-solid fa-user input-icon"></i>
+                                            <input type="text" id="profile-first-name" required maxlength="50" placeholder="First Name">
+                                        </div>
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label for="profile-last-name">Last Name</label>
+                                        <div class="input-wrapper">
+                                            <i class="fa-solid fa-user input-icon"></i>
+                                            <input type="text" id="profile-last-name" required maxlength="50" placeholder="Last Name">
+                                        </div>
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label for="profile-email">Email Address</label>
+                                        <div class="input-wrapper">
+                                            <i class="fa-solid fa-envelope input-icon"></i>
+                                            <input type="email" id="profile-email" required placeholder="name@domain.com">
+                                        </div>
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label for="profile-contact">Contact Number</label>
+                                        <div class="input-wrapper">
+                                            <i class="fa-solid fa-phone input-icon"></i>
+                                            <input type="tel" id="profile-contact" required maxlength="10" placeholder="10-digit number" pattern="[0-9]{10}">
+                                        </div>
+                                    </div>
+
+                                    <div class="input-group full-width">
+                                        <label for="profile-address">Mailing Address</label>
+                                        <div class="input-wrapper">
+                                            <i class="fa-solid fa-location-dot input-icon align-top"></i>
+                                            <textarea id="profile-address" required maxlength="100" placeholder="Street, City Details (Max 100 characters)"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-emerald btn-block mt-6">
+                                    <span>Save Profile Changes</span>
+                                    <i class="fa-solid fa-user-check"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Script Source files -->
+    <script src="app.js"></script>
+</body>
+</html>
